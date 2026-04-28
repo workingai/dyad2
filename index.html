@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>데이터 기반 미디어 캠페인 제안서 | Strategic Media Planning</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="브랜드 가치 극대화를 위한 데이터 기반의 최적 미디어 믹스 전략 제안서입니다.">
+    <meta name="keywords" content="광고제안서, 미디어믹스, 데이터마케팅, 캠페인전략">
+    
+    <!-- Stylesheets & Fonts -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1B3A6B", // Navy from guide
+                        secondary: "#1D9E75", // Teal/Green from guide
+                        accent: "#F5C842", // Yellow from guide
+                        background: "#F8FAFC",
+                        surface: "#FFFFFF",
+                        "on-surface": "#1E293B",
+                        "on-surface-variant": "#64748B"
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        heading: ["Outfit", "sans-serif"]
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '2rem'
+                    },
+                    spacing: {
+                        'container-padding': '2rem',
+                        'gutter': '1.5rem'
+                    }
+                },
+            },
+        }
+    </script>
+
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Animations */
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(20px); 
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); 
+        }
+        .reveal.active { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Scroll Snap for Premium Feel */
+        @media (min-width: 1024px) {
+            main {
+                height: 100vh;
+                overflow-y: auto;
+                scroll-snap-type: y mandatory;
+            }
+            section {
+                scroll-snap-align: start;
+                height: 100vh;
+                display: flex;
+                align-items: center;
+                overflow: hidden;
+            }
+        }
+
+        /* Chart sizing */
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        /* KPI Card Animation */
+        .kpi-value { transition: all 0.3s ease; }
+        .kpi-update { animation: kpi-pulse 0.5s ease-out; }
+        @keyframes kpi-pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Roadmap Timeline */
+        .roadmap-line {
+            background: linear-gradient(90deg, #1B3A6B 0%, #1D9E75 50%, #F5C842 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-background font-sans text-on-surface antialiased">
+
+    <!-- Top Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-slate-200/50">
+        <div class="max-w-7xl mx-auto px-8 flex justify-between items-center h-20">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white">insights</span>
+                </div>
+                <span class="text-xl font-extrabold text-primary tracking-tight font-heading">AD-STRAT</span>
+            </div>
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#market" class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">시장 현황</a>
+                <a href="#persona" class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">타겟 분석</a>
+                <a href="#strategy" class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">미디어 전략</a>
+                <a href="#budget" class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">예산별 제안</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="downloadPDF()" class="hidden sm:flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl text-sm font-bold hover:bg-slate-800 transition-all hover:shadow-lg active:scale-95">
+                    <span class="material-symbols-outlined text-sm">download</span>
+                    PDF 다운로드
+                </button>
+                <button class="px-5 py-2.5 border-2 border-primary text-primary rounded-xl text-sm font-bold hover:bg-primary hover:text-white transition-all active:scale-95">
+                    문의하기
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="proposal-content">
+        <!-- 1. Hero Section -->
+        <section id="hero" class="relative overflow-hidden bg-[#1B3A6B]">
+            <div class="absolute inset-0 opacity-40">
+                <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=2000" alt="Data background"/>
+                <div class="absolute inset-0 bg-gradient-to-b from-primary/80 to-primary"></div>
+            </div>
+            <div class="max-w-7xl mx-auto px-container-padding relative z-10 w-full">
+                <div class="max-w-3xl reveal">
+                    <span class="inline-block px-4 py-1.5 bg-secondary text-white text-xs font-bold rounded-full mb-6 tracking-widest uppercase">Strategic Media Proposal 2024</span>
+                    <h1 class="text-5xl md:text-7xl font-black text-white mb-8 leading-[1.1] font-heading">
+                        데이터 기반의<br/>미디어 캠페인 제안
+                    </h1>
+                    <p class="text-xl text-slate-300 mb-10 leading-relaxed font-medium">
+                        브랜드 가치 극대화를 위한 최적의 미디어 믹스 전략.<br class="hidden md:block"/>
+                        정밀한 타겟 분석과 실시간 데이터 최적화로 확실한 성과를 보장합니다.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#budget" class="px-10 py-5 bg-secondary text-white font-black rounded-2xl text-lg hover:bg-emerald-600 transition-all hover:shadow-[0_0_20px_rgba(29,158,117,0.4)] hover:-translate-y-1">예산별 견적 확인</a>
+                        <a href="#market" class="px-10 py-5 glass text-white font-black rounded-2xl text-lg hover:bg-white/10 transition-all hover:-translate-y-1">전략 상세 보기</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Market Analysis Section -->
+        <section id="market" class="bg-slate-50">
+            <div class="max-w-7xl mx-auto px-container-padding w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end mb-16">
+                    <div class="lg:col-span-8 reveal">
+                        <h2 class="text-sm font-bold text-secondary uppercase tracking-[0.2em] mb-4">Market Analysis</h2>
+                        <h3 class="text-4xl md:text-5xl font-black text-primary font-heading">시장 현황 및 트렌드 분석</h3>
+                    </div>
+                    <div class="lg:col-span-4 text-right reveal">
+                        <div class="inline-block p-6 bg-white rounded-3xl shadow-xl border border-slate-100">
+                            <span class="block text-4xl font-black text-primary mb-1">15% ↑</span>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">동영상 광고 집행 비중 상승</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                    <!-- Insight 1 -->
+                    <div class="group bg-white p-10 rounded-3xl shadow-sm border border-slate-100 hover:shadow-2xl hover:border-secondary/30 transition-all duration-500 reveal">
+                        <div class="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center text-secondary mb-8 group-hover:bg-secondary group-hover:text-white transition-all duration-500">
+                            <span class="material-symbols-outlined text-3xl">videocam</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-primary mb-4">동영상 비중 상승</h4>
+                        <p class="text-on-surface-variant leading-relaxed">전년 대비 동영상 광고 집행 비중이 15% 상승하며, 브랜드 인지도 확보를 위한 필수 요소로 등극했습니다.</p>
+                    </div>
+                    <!-- Insight 2 -->
+                    <div class="group bg-white p-10 rounded-3xl shadow-sm border border-slate-100 hover:shadow-2xl hover:border-primary/30 transition-all duration-500 reveal" style="transition-delay: 100ms;">
+                        <div class="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                            <span class="material-symbols-outlined text-3xl">smartphone</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-primary mb-4">모바일 고착화</h4>
+                        <p class="text-on-surface-variant leading-relaxed">사용자 여정의 85% 이상이 모바일 기기 내에서 발생하며, 숏폼 중심의 콘텐츠 소비가 주류를 이룹니다.</p>
+                    </div>
+                    <!-- Insight 3 -->
+                    <div class="group bg-white p-10 rounded-3xl shadow-sm border border-slate-100 hover:shadow-2xl hover:border-accent/30 transition-all duration-500 reveal" style="transition-delay: 200ms;">
+                        <div class="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center text-accent mb-8 group-hover:bg-accent group-hover:text-white transition-all duration-500">
+                            <span class="material-symbols-outlined text-3xl">ads_click</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-primary mb-4">정밀 타겟팅</h4>
+                        <p class="text-on-surface-variant leading-relaxed">AI 기반의 머신러닝 알고리즘을 활용하여 실제 구매 전환 가능성이 높은 유저를 정밀하게 선별합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Target Persona Section -->
+        <section id="persona" class="bg-white">
+            <div class="max-w-7xl mx-auto px-container-padding w-full">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2 reveal">
+                        <div class="relative">
+                            <div class="absolute -top-6 -left-6 w-32 h-32 bg-secondary/10 rounded-full blur-3xl"></div>
+                            <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+                            <img class="relative z-10 w-full rounded-[2.5rem] shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1000" alt="Target Audience"/>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 reveal" style="transition-delay: 150ms;">
+                        <span class="inline-block px-4 py-1 bg-slate-100 text-slate-500 text-xs font-bold rounded-full mb-6">Target Persona</span>
+                        <h2 class="text-4xl md:text-5xl font-black text-primary mb-8 font-heading">MZ세대 디지털 네이티브</h2>
+                        <p class="text-xl text-on-surface-variant mb-10 leading-relaxed">
+                            정보 습득과 소비의 중심이 SNS와 숏폼 콘텐츠에 집중되어 있으며, 브랜드의 진정성과 경험을 중시하는 핵심 타겟군입니다.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                            <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                                <h4 class="font-bold text-primary mb-4 flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-secondary">interests</span> 관심사
+                                </h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-white border border-slate-200 text-xs font-medium rounded-full text-slate-600">#유튜브쇼츠</span>
+                                    <span class="px-3 py-1 bg-white border border-slate-200 text-xs font-medium rounded-full text-slate-600">#인스타릴스</span>
+                                    <span class="px-3 py-1 bg-white border border-slate-200 text-xs font-medium rounded-full text-slate-600">#해시태그검색</span>
+                                </div>
+                            </div>
+                            <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                                <h4 class="font-bold text-primary mb-4 flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-secondary">trending_up</span> 매체 행태
+                                </h4>
+                                <ul class="text-sm text-slate-600 space-y-2">
+                                    <li class="flex items-start gap-2">• SNS 해시태그 기반 정보 탐색</li>
+                                    <li class="flex items-start gap-2">• 인플루언서 리뷰에 긍정 반응</li>
+                                    <li class="flex items-start gap-2">• 실시간 라이브 커머스 선호</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Media Mix Strategy Section -->
+        <section id="strategy" class="bg-slate-900 text-white">
+            <div class="max-w-7xl mx-auto px-container-padding w-full">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-sm font-bold text-secondary uppercase tracking-[0.2em] mb-4">Media Mix Strategy</h2>
+                    <h3 class="text-4xl md:text-5xl font-black font-heading">Full-Funnel Campaign Strategy</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Funnel 1 -->
+                    <div class="relative group reveal">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-3xl blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                        <div class="relative h-full p-10 bg-slate-800 rounded-3xl border border-slate-700 flex flex-col">
+                            <div class="text-6xl font-black text-white/10 mb-6 group-hover:text-secondary/20 transition-colors">01</div>
+                            <h4 class="text-2xl font-bold mb-4">Awareness (인지)</h4>
+                            <p class="text-slate-400 mb-8 flex-grow">유튜브 범퍼애드, 포털 메인 배너 등을 통해 광범위한 잠재 고객에게 브랜드를 노출합니다.</p>
+                            <div class="pt-6 border-t border-slate-700">
+                                <span class="text-secondary font-bold">Reach 70% +</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Funnel 2 -->
+                    <div class="relative group reveal" style="transition-delay: 100ms;">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-secondary to-accent rounded-3xl blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                        <div class="relative h-full p-10 bg-slate-800 rounded-3xl border border-slate-700 flex flex-col">
+                            <div class="text-6xl font-black text-white/10 mb-6 group-hover:text-secondary/20 transition-colors">02</div>
+                            <h4 class="text-2xl font-bold mb-4">Consideration (고려)</h4>
+                            <p class="text-slate-400 mb-8 flex-grow">인스타그램 스폰서드, 블로그 리뷰 등을 통해 제품의 특장점을 전달하고 탐색을 유도합니다.</p>
+                            <div class="pt-6 border-t border-slate-700">
+                                <span class="text-secondary font-bold">Engagement 25% +</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Funnel 3 -->
+                    <div class="relative group reveal" style="transition-delay: 200ms;">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-accent to-white rounded-3xl blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                        <div class="relative h-full p-10 bg-slate-800 rounded-3xl border border-slate-700 flex flex-col">
+                            <div class="text-6xl font-black text-white/10 mb-6 group-hover:text-secondary/20 transition-colors">03</div>
+                            <h4 class="text-2xl font-bold mb-4">Conversion (전환)</h4>
+                            <p class="text-slate-400 mb-8 flex-grow">리타겟팅 광고와 검색 광고(SA)를 통해 최종 구매 및 회원가입 액션을 유도합니다.</p>
+                            <div class="pt-6 border-t border-slate-700">
+                                <span class="text-secondary font-bold">Action 5% +</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Budget-based Media Mix Section (CORE INTERACTION) -->
+        <section id="budget" class="bg-slate-50">
+            <div class="max-w-7xl mx-auto px-container-padding w-full">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="text-sm font-bold text-secondary uppercase tracking-[0.2em] mb-4">Media Mix by Budget</h2>
+                    <h3 class="text-4xl md:text-5xl font-black text-primary font-heading mb-8">예산별 맞춤 미디어 믹스</h3>
+                    
+                    <!-- Budget Buttons -->
+                    <div class="inline-flex flex-wrap justify-center gap-3 p-2 bg-white rounded-3xl shadow-lg border border-slate-100">
+                        <button onclick="updateBudget('3000')" id="btn-3000" class="px-8 py-3.5 rounded-2xl font-bold transition-all text-slate-500 hover:bg-slate-50">3,000만원</button>
+                        <button onclick="updateBudget('5000')" id="btn-5000" class="px-8 py-3.5 rounded-2xl font-bold transition-all text-slate-500 hover:bg-slate-50">5,000만원</button>
+                        <button onclick="updateBudget('10000')" id="btn-10000" class="relative px-8 py-3.5 rounded-2xl font-bold transition-all bg-primary text-white shadow-xl">
+                            1억원
+                            <span class="absolute -top-3 -right-3 px-2 py-1 bg-accent text-primary text-[10px] font-black rounded-lg shadow-sm">추천</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Left: Table & KPI -->
+                    <div class="lg:col-span-7 space-y-6 reveal">
+                        <!-- KPI Cards -->
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">예상 노출수</p>
+                                <div id="kpi-impressions" class="text-2xl font-black text-primary kpi-value">2,500,000+</div>
+                            </div>
+                            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">목표 ROAS</p>
+                                <div id="kpi-roas" class="text-2xl font-black text-secondary kpi-value">350%</div>
+                            </div>
+                            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">클릭률 상승</p>
+                                <div id="kpi-ctr" class="text-2xl font-black text-accent kpi-value">+15%</div>
+                            </div>
+                        </div>
+
+                        <!-- Data Table -->
+                        <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+                            <table class="w-full text-left">
+                                <thead class="bg-slate-50 border-b border-slate-100">
+                                    <tr>
+                                        <th class="px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">매체 구분</th>
+                                        <th class="px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">비중</th>
+                                        <th class="px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest text-right">집행 금액</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="budget-table-body" class="divide-y divide-slate-50">
+                                    <!-- Dynamic Content -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right: Chart -->
+                    <div class="lg:col-span-5 reveal" style="transition-delay: 200ms;">
+                        <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-100 flex flex-col items-center">
+                            <h4 class="text-xl font-bold text-primary mb-10 w-full text-left">채널별 예산 배분 리포트</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="donutChart"></canvas>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                    <span id="chart-total-label" class="text-sm font-bold text-slate-400 uppercase tracking-widest">Total</span>
+                                    <span id="chart-total-value" class="text-2xl font-black text-primary">1억원</span>
+                                </div>
+                            </div>
+                            <div id="chart-legend" class="mt-12 w-full grid grid-cols-2 gap-4">
+                                <!-- Dynamic Legend -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Roadmap Section -->
+        <section id="roadmap" class="bg-white">
+            <div class="max-w-7xl mx-auto px-container-padding w-full">
+                <div class="text-center mb-20 reveal">
+                    <h2 class="text-sm font-bold text-secondary uppercase tracking-[0.2em] mb-4">Campaign Roadmap</h2>
+                    <h3 class="text-4xl md:text-5xl font-black text-primary font-heading">성공을 위한 단계별 이행 로드맵</h3>
+                </div>
+                <div class="relative">
+                    <!-- Progress Line -->
+                    <div class="absolute top-10 left-0 w-full h-1 roadmap-line hidden md:block rounded-full opacity-20"></div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                        <!-- Step 1 -->
+                        <div class="relative reveal">
+                            <div class="w-20 h-20 bg-primary text-white rounded-[1.5rem] flex items-center justify-center text-2xl font-black mb-8 relative z-10 shadow-xl shadow-primary/20">01</div>
+                            <h4 class="text-xl font-bold text-primary mb-3">Preparation</h4>
+                            <p class="text-on-surface-variant text-sm leading-relaxed mb-4">시장 분석, 타겟 세분화 및 매체별 크리에이티브 가이드 수립</p>
+                            <span class="text-xs font-black text-slate-300 uppercase tracking-widest">Week 1-2</span>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="relative reveal" style="transition-delay: 100ms;">
+                            <div class="w-20 h-20 bg-secondary text-white rounded-[1.5rem] flex items-center justify-center text-2xl font-black mb-8 relative z-10 shadow-xl shadow-secondary/20">02</div>
+                            <h4 class="text-xl font-bold text-primary mb-3">Launch</h4>
+                            <p class="text-on-surface-variant text-sm leading-relaxed mb-4">매체 부킹 및 온에어, 초기 퍼포먼스 모니터링 및 실시간 대응</p>
+                            <span class="text-xs font-black text-slate-300 uppercase tracking-widest">Week 3-4</span>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="relative reveal" style="transition-delay: 200ms;">
+                            <div class="w-20 h-20 bg-accent text-white rounded-[1.5rem] flex items-center justify-center text-2xl font-black mb-8 relative z-10 shadow-xl shadow-accent/20">03</div>
+                            <h4 class="text-xl font-bold text-primary mb-3">Optimization</h4>
+                            <p class="text-on-surface-variant text-sm leading-relaxed mb-4">데이터 기반 예산 재배정 및 성과 최적화 (A/B 테스트)</p>
+                            <span class="text-xs font-black text-slate-300 uppercase tracking-widest">Week 5-8</span>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="relative reveal" style="transition-delay: 300ms;">
+                            <div class="w-20 h-20 bg-slate-900 text-white rounded-[1.5rem] flex items-center justify-center text-2xl font-black mb-8 relative z-10 shadow-xl shadow-slate-900/20">04</div>
+                            <h4 class="text-xl font-bold text-primary mb-3">Review</h4>
+                            <p class="text-on-surface-variant text-sm leading-relaxed mb-4">최종 성과 분석 보고서 작성 및 차기 캠페인 인사이트 도출</p>
+                            <span class="text-xs font-black text-slate-300 uppercase tracking-widest">Week 9~</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA & Footer -->
+        <section class="relative bg-primary overflow-hidden min-h-[400px] flex items-center">
+            <div class="absolute inset-0 opacity-20 mix-blend-overlay">
+                <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=2000" alt="Pattern"/>
+            </div>
+            <div class="max-w-4xl mx-auto px-container-padding relative z-10 text-center py-24 reveal">
+                <h2 class="text-4xl md:text-6xl font-black text-white mb-10 leading-tight font-heading">
+                    성공적인 캠페인의 시작,<br/>데이터가 증명합니다.
+                </h2>
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <button class="px-12 py-6 bg-secondary text-white font-black rounded-[2rem] text-xl hover:bg-emerald-600 transition-all hover:scale-105 shadow-2xl">제안서 상세 문의하기</button>
+                    <button class="px-12 py-6 bg-white text-primary font-black rounded-[2rem] text-xl hover:bg-slate-50 transition-all hover:scale-105">레퍼런스 확인하기</button>
+                </div>
+                
+                <div class="mt-24 pt-12 border-t border-white/10 text-slate-400 text-sm">
+                    <p class="mb-4">제안에 대해 궁금하신 점이 있다면 언제든 문의해 주시기 바랍니다.</p>
+                    <p>© 2024 Strategic Media Planning. All Rights Reserved.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Budget Data from Guide
+        const budgetData = {
+            "3000": {
+                label: "3,000만원",
+                rows: [
+                    { channel: "SNS (Meta)", pct: 60, amount: "1,800만원", color: "#185FA5" },
+                    { channel: "Search / DA", pct: 30, amount: "900만원", color: "#1D9E75" },
+                    { channel: "Video / 기타", pct: 10, amount: "300만원", color: "#F5C842" }
+                ],
+                kpi: { impression: "750,000+", roas: "250%", ctr: "+8%" }
+            },
+            "5000": {
+                label: "5,000만원",
+                rows: [
+                    { channel: "SNS (Meta)", pct: 45, amount: "2,250만원", color: "#185FA5" },
+                    { channel: "Search / DA", pct: 35, amount: "1,750만원", color: "#1D9E75" },
+                    { channel: "Video / 기타", pct: 20, amount: "1,000만원", color: "#F5C842" }
+                ],
+                kpi: { impression: "1,300,000+", roas: "300%", ctr: "+12%" }
+            },
+            "10000": {
+                label: "1억원",
+                rows: [
+                    { channel: "SNS (Meta)", pct: 35, amount: "3,500만원", color: "#185FA5" },
+                    { channel: "Search / DA", pct: 30, amount: "3,000만원", color: "#1D9E75" },
+                    { channel: "Video / 기타", pct: 35, amount: "3,500만원", color: "#F5C842" }
+                ],
+                kpi: { impression: "2,500,000+", roas: "350%", ctr: "+15%" }
+            }
+        };
+
+        let donutChart;
+        const ctx = document.getElementById('donutChart').getContext('2d');
+
+        function initApp() {
+            updateBudget('10000'); // Default recommendation
+            
+            // Intersection Observer for animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        function updateBudget(key) {
+            const data = budgetData[key];
+            
+            // Update Buttons
+            Object.keys(budgetData).forEach(k => {
+                const btn = document.getElementById(`btn-${k}`);
+                if (k === key) {
+                    btn.className = "relative px-8 py-3.5 rounded-2xl font-bold transition-all bg-primary text-white shadow-xl";
+                } else {
+                    btn.className = "px-8 py-3.5 rounded-2xl font-bold transition-all text-slate-500 hover:bg-slate-50";
+                }
+            });
+
+            // Update KPI with animation
+            const kpiElements = ['impressions', 'roas', 'ctr'];
+            kpiElements.forEach(type => {
+                const el = document.getElementById(`kpi-${type}`);
+                el.classList.remove('kpi-update');
+                void el.offsetWidth; // Trigger reflow
+                el.innerText = data.kpi[type === 'impressions' ? 'impression' : type];
+                el.classList.add('kpi-update');
+            });
+
+            // Update Table
+            const tbody = document.getElementById('budget-table-body');
+            tbody.innerHTML = data.rows.map(row => `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="px-8 py-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 rounded-full" style="background-color: ${row.color}"></div>
+                            <span class="font-bold text-primary">${row.channel}</span>
+                        </div>
+                    </td>
+                    <td class="px-8 py-5 text-on-surface-variant font-medium">${row.pct}%</td>
+                    <td class="px-8 py-5 text-right font-black text-primary">${row.amount}</td>
+                </tr>
+            `).join('');
+
+            // Update Chart
+            const chartData = {
+                labels: data.rows.map(r => r.channel),
+                datasets: [{
+                    data: data.rows.map(r => r.pct),
+                    backgroundColor: data.rows.map(r => r.color),
+                    borderWidth: 0,
+                    hoverOffset: 15
+                }]
+            };
+
+            if (donutChart) {
+                donutChart.data = chartData;
+                donutChart.update();
+            } else {
+                donutChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: chartData,
+                    options: {
+                        cutout: '75%',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        animation: { duration: 800, easing: 'easeOutQuart' }
+                    }
+                });
+            }
+
+            // Update Legend & Center Text
+            document.getElementById('chart-total-value').innerText = data.label;
+            const legend = document.getElementById('chart-legend');
+            legend.innerHTML = data.rows.map(row => `
+                <div class="flex items-center gap-2">
+                    <div class="w-2.5 h-2.5 rounded-full" style="background-color: ${row.color}"></div>
+                    <span class="text-xs font-bold text-slate-600">${row.channel}</span>
+                    <span class="text-[10px] text-slate-400 ml-auto">${row.pct}%</span>
+                </div>
+            `).join('');
+        }
+
+        // PDF Download Function
+        function downloadPDF() {
+            const element = document.getElementById('proposal-content');
+            const opt = {
+                margin: 0,
+                filename: 'AD-STRAT_Proposal.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            // Temporary styles for PDF export
+            const originalStyle = element.style.cssText;
+            if (window.innerWidth >= 1024) {
+                // Disable snap for PDF
+                element.style.height = 'auto';
+                element.style.overflow = 'visible';
+                document.querySelectorAll('section').forEach(s => {
+                    s.style.height = 'auto';
+                    s.style.minHeight = '100vh';
+                    s.style.scrollSnapAlign = 'none';
+                });
+            }
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Restore original styles
+                element.style.cssText = originalStyle;
+                if (window.innerWidth >= 1024) {
+                    document.querySelectorAll('section').forEach(s => {
+                        s.style.height = '100vh';
+                        s.style.scrollSnapAlign = 'start';
+                    });
+                }
+            });
+        }
+
+        // Smooth Scroll for Nav
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
